@@ -1,0 +1,116 @@
+<%- layout("layouts/boilerplate") %>
+
+    <div class="container py-5">
+
+        <div class="page-header mb-4">
+            <h2>My Posts</h2>
+            <p class="text-muted">
+                Items you have reported as lost or found.
+            </p>
+        </div>
+
+        <% if (myItems.length===0) { %>
+
+            <div class="empty-state">
+                <h4>No posts yet.</h4>
+                <p>Your reported lost or found items will appear here.</p>
+
+                <a href="/items/lost/new" class="btn btn-danger me-2">
+                    Report Lost Item
+                </a>
+
+                <a href="/items/found/new" class="btn btn-success">
+                    Report Found Item
+                </a>
+            </div>
+
+            <% } else { %>
+
+                <div class="row g-4">
+
+                    <% myItems.forEach(item=> { %>
+
+                        <% const itemStatus=item.status || "open" ; %>
+
+                            <div class="col-md-4">
+                                <div class="card item-card h-100">
+
+                                    <% if (item.imageUrl) { %>
+                                        <img src="<%= item.imageUrl %>" class="card-img-top item-img" alt="Item image">
+                                        <% } %>
+
+                                            <div class="card-body d-flex flex-column">
+
+                                                <div class="mb-2">
+                                                    <% if (item.type==="lost" ) { %>
+                                                        <span class="badge text-bg-danger">
+                                                            Lost
+                                                        </span>
+                                                        <% } else { %>
+                                                            <span class="badge text-bg-success">
+                                                                Found
+                                                            </span>
+                                                            <% } %>
+
+                                                                <% if (itemStatus==="open" ) { %>
+                                                                    <span class="badge text-bg-info">
+                                                                        Open for Claims
+                                                                    </span>
+                                                                    <% } else if (itemStatus==="accepted" ) { %>
+                                                                        <span class="badge text-bg-primary">
+                                                                            Claim Accepted
+                                                                        </span>
+                                                                        <% } else { %>
+                                                                            <span class="badge text-bg-secondary">
+                                                                                Returned
+                                                                            </span>
+                                                                            <% } %>
+                                                </div>
+
+                                                <h5 class="card-title">
+                                                    <%= item.title %>
+                                                </h5>
+
+                                                <p class="text-muted">
+                                                    <% if (item.description.length> 80) { %>
+                                                        <%= item.description.substring(0, 80) %>...
+                                                            <% } else { %>
+                                                                <%= item.description %>
+                                                                    <% } %>
+                                                </p>
+
+                                                <p class="mb-1">
+                                                    <strong>Category:</strong>
+                                                    <%= item.category %>
+                                                </p>
+
+                                                <p class="mb-1">
+                                                    <strong>Location:</strong>
+                                                    <%= item.location %>
+                                                </p>
+
+                                                <div class="mt-auto">
+                                                    <a href="/items/<%= item._id %>" class="btn btn-primary mt-3">
+                                                        View Details
+                                                    </a>
+
+                                                    <% if (itemStatus==="open" ) { %>
+                                                        <a href="/items/<%= item._id %>/edit"
+                                                            class="btn btn-warning mt-3">
+                                                            Edit
+                                                        </a>
+                                                        <% } %>
+                                                </div>
+
+                                            </div>
+
+                                </div>
+                            </div>
+
+                            <% }) %>
+
+                </div>
+
+                <% } %>
+
+    </div>

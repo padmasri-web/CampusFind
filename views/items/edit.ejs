@@ -1,0 +1,133 @@
+<%- layout("layouts/boilerplate") %>
+
+    <div class="container py-5">
+
+        <div class="form-wrapper">
+
+            <div class="card form-card">
+                <div class="card-body">
+
+                    <h2 class="mb-2">Edit Item</h2>
+                    <p class="text-muted mb-4">
+                        Update the details of your reported item.
+                    </p>
+
+                    <form action="/items/<%= item._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label">Item Name</label>
+                            <input type="text" name="title" class="form-control" value="<%= item.title %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select name="category" class="form-control" required>
+                                <option value="">Select category</option>
+
+                                <option value="ID Card" <%=item.category==="ID Card" ? "selected" : "" %>>
+                                    ID Card
+                                </option>
+
+                                <option value="Electronics" <%=item.category==="Electronics" ? "selected" : "" %>>
+                                    Electronics
+                                </option>
+
+                                <option value="Books" <%=item.category==="Books" ? "selected" : "" %>>
+                                    Books
+                                </option>
+
+                                <option value="Bottle" <%=item.category==="Bottle" ? "selected" : "" %>>
+                                    Bottle
+                                </option>
+
+                                <option value="Keys" <%=item.category==="Keys" ? "selected" : "" %>>
+                                    Keys
+                                </option>
+
+                                <option value="Bag" <%=item.category==="Bag" ? "selected" : "" %>>
+                                    Bag
+                                </option>
+
+                                <option value="Wallet" <%=item.category==="Wallet" ? "selected" : "" %>>
+                                    Wallet
+                                </option>
+
+                                <option value="Others" <%=item.category==="Others" ? "selected" : "" %>>
+                                    Others
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="4"
+                                required><%= item.description %></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <% if (item.type==="lost" ) { %>
+                                <label class="form-label">Last Seen Location</label>
+                                <% } else { %>
+                                    <label class="form-label">Found Location</label>
+                                    <% } %>
+
+                                        <input type="text" name="location" class="form-control"
+                                            value="<%= item.location %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <% if (item.type==="lost" ) { %>
+                                <label class="form-label">Date Lost</label>
+                                <% } else { %>
+                                    <label class="form-label">Date Found</label>
+                                    <% } %>
+
+                                        <input type="date" name="itemDate" class="form-control"
+                                            value="<%= item.itemDate.toISOString().split('T')[0] %>" required>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="mb-3">Contact Details</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" name="contactName" class="form-control" value="<%= item.contactName %>"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" name="contactPhone" class="form-control" value="<%= item.contactPhone %>"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Optional</label>
+                            <input type="email" name="contactEmail" class="form-control"
+                                value="<%= item.contactEmail || '' %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Upload New Image</label>
+                            <input type="file" name="image" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-warning">
+                                Update Item
+                            </button>
+
+                            <a href="/items/<%= item._id %>" class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>

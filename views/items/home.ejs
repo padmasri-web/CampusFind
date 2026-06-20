@@ -1,0 +1,164 @@
+<%- layout("layouts/boilerplate") %>
+
+    <section class="home-hero">
+        <div class="container">
+
+            <div class="row align-items-center hero-row">
+
+                <div class="col-lg-6">
+                    <span class="hero-badge">
+                        Campus Lost & Found Portal
+                    </span>
+
+                    <h1 class="hero-title">
+                        Lost something?<br>
+                        Found something?
+                    </h1>
+
+                    <p class="hero-text">
+                        CampusFind helps students report, discover, claim, and return lost items across campus in a
+                        simple and trusted way.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="/items/lost/new" class="btn btn-danger btn-lg">
+                            Report Lost Item
+                        </a>
+
+                        <a href="/items/found/new" class="btn btn-success btn-lg">
+                            Report Found Item
+                        </a>
+                    </div>
+
+                    <div class="hero-buttons mt-3">
+                        <a href="/items/lost" class="btn btn-outline-danger btn-lg">
+                            View Lost Items
+                        </a>
+
+                        <a href="/items/found" class="btn btn-outline-success btn-lg">
+                            View Found Items
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <span class="info-icon">✨</span>
+                            <div>
+                                <h3>How it works</h3>
+                                <p>Find or return items in three simple steps.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-box">
+                            <span>1</span>
+                            <p>Report the item you lost or found.</p>
+                        </div>
+
+                        <div class="step-box">
+                            <span>2</span>
+                            <p>Students browse and claim matching items.</p>
+                        </div>
+
+                        <div class="step-box">
+                            <span>3</span>
+                            <p>The owner verifies and the item is returned.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+
+            <div class="section-heading text-center mb-4">
+                <span class="section-badge">Live Campus Overview</span>
+                <h2>CampusFind Stats</h2>
+                <p>
+                    A quick look at lost, found, open, and returned items on campus.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stat-card lost-card text-center h-100">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                🔍
+                            </div>
+
+                            <h3>
+                                <%= totalLost || 0 %>
+                            </h3>
+
+                            <p>
+                                Lost Items
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stat-card found-card text-center h-100">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                📦
+                            </div>
+
+                            <h3>
+                                <%= totalFound || 0 %>
+                            </h3>
+
+                            <p>
+                                Found Items
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stat-card open-card text-center h-100">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                🟢
+                            </div>
+
+                            <h3>
+                                <%= openItems || 0 %>
+                            </h3>
+
+                            <p>
+                                Open Items
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stat-card returned-card text-center h-100">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                ✅
+                            </div>
+
+                            <h3>
+                                <%= returnedItems || 0 %>
+                            </h3>
+
+                            <p>
+                                Returned Items
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>

@@ -1,0 +1,272 @@
+<%- layout("layouts/boilerplate") %>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card item-detail-card">
+
+                    <% if (item.imageUrl) { %>
+                        <img src="<%= item.imageUrl %>" class="card-img-top detail-img" alt="Item image">
+                        <% } %>
+
+                            <div class="card-body p-4">
+
+                                <% const itemStatus=item.status || "open" ; %>
+                                    <% const claimList=typeof claims !=="undefined" ? claims : []; %>
+
+                                        <div class="mb-3">
+                                            <% if (item.type==="lost" ) { %>
+                                                <span class="badge text-bg-danger">Lost Item</span>
+                                                <% } else { %>
+                                                    <span class="badge text-bg-success">Found Item</span>
+                                                    <% } %>
+
+                                                        <% if (itemStatus==="open" ) { %>
+                                                            <span class="badge text-bg-info">Open for Claims</span>
+                                                            <% } else if (itemStatus==="accepted" ) { %>
+                                                                <span class="badge text-bg-primary">Claim
+                                                                    Accepted</span>
+                                                                <% } else if (itemStatus==="returned" ) { %>
+                                                                    <span
+                                                                        class="badge text-bg-secondary">Returned</span>
+                                                                    <% } %>
+                                        </div>
+
+                                        <h2 class="mb-3">
+                                            <%= item.title %>
+                                        </h2>
+
+                                        <p>
+                                            <strong>Category:</strong>
+                                            <%= item.category %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Location:</strong>
+                                            <%= item.location %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Date:</strong>
+                                            <%= item.itemDate.toDateString() %>
+                                        </p>
+
+                                        <hr>
+
+                                        <h5>Description</h5>
+                                        <p class="text-muted">
+                                            <%= item.description %>
+                                        </p>
+
+                                        <hr>
+
+                                        <h5>Contact Details</h5>
+
+                                        <p>
+                                            <strong>Name:</strong>
+                                            <%= item.contactName %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Phone:</strong>
+                                            <%= item.contactPhone %>
+                                        </p>
+
+                                        <% if (item.contactEmail) { %>
+                                            <p>
+                                                <strong>Email:</strong>
+                                                <%= item.contactEmail %>
+                                            </p>
+                                            <% } %>
+
+                                                <div class="mt-4">
+                                                    <% if (item.type==="lost" ) { %>
+                                                        <a href="/items/lost" class="btn btn-outline-danger">
+                                                            Back to Lost Items
+                                                        </a>
+                                                        <% } else { %>
+                                                            <a href="/items/found" class="btn btn-outline-success">
+                                                                Back to Found Items
+                                                            </a>
+                                                            <% } %>
+                                                </div>
+
+                                                <% if (currentUser && item.postedBy &&
+                                                    item.postedBy.toString()===currentUser._id.toString()) { %>
+
+                                                    <div class="mt-4 d-flex gap-2 flex-wrap">
+
+                                                        <% if (itemStatus==="open" ) { %>
+
+                                                            <a href="/items/<%= item._id %>/edit"
+                                                                class="btn btn-warning">
+                                                                Edit
+                                                            </a>
+
+                                                            <form action="/items/<%= item._id %>?_method=DELETE"
+                                                                method="POST">
+                                                                <button class="btn btn-danger">
+                                                                    Delete
+                                                                </button>
+                                                            </form>
+
+                                                            <% } else if (itemStatus==="accepted" ) { %>
+
+                                                                <form action="/items/<%= item._id %>/returned"
+                                                                    method="POST">
+                                                                    <button class="btn btn-success">
+                                                                        Mark as Returned
+                                                                    </button>
+                                                                </form>
+
+                                                                <% } else if (itemStatus==="returned" ) { %>
+
+                                                                    <div class="alert alert-success mb-0">
+                                                                        This item has been returned successfully.
+                                                                    </div>
+
+                                                                    <% } %>
+
+                                                    </div>
+
+                                                    <% } else if (currentUser && itemStatus==="open" ) { %>
+
+                                                        <div class="mt-4">
+                                                            <a href="/items/<%= item._id %>/claim"
+                                                                class="btn btn-primary">
+                                                                Claim this Item
+                                                            </a>
+                                                        </div>
+
+                                                        <% } else if (currentUser && itemStatus==="accepted" ) { %>
+
+                                                            <div class="alert alert-info mt-4">
+                                                                A claim has already been accepted for this item.
+                                                            </div>
+
+                                                            <% } else if (currentUser && itemStatus==="returned" ) { %>
+
+                                                                <div class="alert alert-success mt-4">
+                                                                    This item has already been returned.
+                                                                </div>
+
+                                                                <% } else { %>
+
+                                                                    <div class="mt-4">
+                                                                        <a href="/login" class="btn btn-primary">
+                                                                            Login to Claim
+                                                                        </a>
+                                                                    </div>
+
+                                                                    <% } %>
+
+                                                                        <% if (currentUser && item.postedBy &&
+                                                                            item.postedBy.toString()===currentUser._id.toString())
+                                                                            { %>
+
+                                                                            <hr class="mt-4">
+
+                                                                            <h5>Claim Requests</h5>
+
+                                                                            <% if (claimList.length===0) { %>
+
+                                                                                <p class="text-muted">
+                                                                                    No claim requests yet.
+                                                                                </p>
+
+                                                                                <% } else { %>
+
+                                                                                    <% claimList.forEach(claim=> { %>
+
+                                                                                        <div
+                                                                                            class="border rounded p-3 mb-3">
+
+                                                                                            <p class="mb-1">
+                                                                                                <strong>Claimed
+                                                                                                    by:</strong>
+                                                                                                <%= claim.claimedBy.name
+                                                                                                    %>
+                                                                                            </p>
+
+                                                                                            <p class="mb-1">
+                                                                                                <strong>Email:</strong>
+                                                                                                <%= claim.claimedBy.email
+                                                                                                    %>
+                                                                                            </p>
+
+                                                                                            <p class="mb-1">
+                                                                                                <strong>Proof:</strong>
+                                                                                                <%= claim.proofMessage
+                                                                                                    %>
+                                                                                            </p>
+
+                                                                                            <% if
+                                                                                                (claim.status==="pending"
+                                                                                                ) { %>
+                                                                                                <span
+                                                                                                    class="badge text-bg-warning">
+                                                                                                    Pending
+                                                                                                </span>
+                                                                                                <% } else if
+                                                                                                    (claim.status==="accepted"
+                                                                                                    ) { %>
+                                                                                                    <span
+                                                                                                        class="badge text-bg-success">
+                                                                                                        Accepted
+                                                                                                    </span>
+                                                                                                    <% } else { %>
+                                                                                                        <span
+                                                                                                            class="badge text-bg-danger">
+                                                                                                            Rejected
+                                                                                                        </span>
+                                                                                                        <% } %>
+
+                                                                                                            <% if
+                                                                                                                (claim.status==="pending"
+                                                                                                                &&
+                                                                                                                itemStatus==="open"
+                                                                                                                ) { %>
+
+                                                                                                                <div
+                                                                                                                    class="d-flex gap-2 mt-3">
+
+                                                                                                                    <form
+                                                                                                                        action="/claims/<%= claim._id %>/accept"
+                                                                                                                        method="POST">
+                                                                                                                        <button
+                                                                                                                            class="btn btn-success btn-sm">
+                                                                                                                            Accept
+                                                                                                                        </button>
+                                                                                                                    </form>
+
+                                                                                                                    <form
+                                                                                                                        action="/claims/<%= claim._id %>/reject"
+                                                                                                                        method="POST">
+                                                                                                                        <button
+                                                                                                                            class="btn btn-outline-danger btn-sm">
+                                                                                                                            Reject
+                                                                                                                        </button>
+                                                                                                                    </form>
+
+                                                                                                                </div>
+
+                                                                                                                <% } %>
+
+                                                                                        </div>
+
+                                                                                        <% }) %>
+
+                                                                                            <% } %>
+
+                                                                                                <% } %>
+
+                            </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
