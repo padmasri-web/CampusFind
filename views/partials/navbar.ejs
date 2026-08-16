@@ -5,7 +5,8 @@
             CampusFind
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -34,7 +35,8 @@
                 <% if (currentUser) { %>
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
                             Report Item
                         </a>
 
@@ -55,22 +57,25 @@
 
                     <li class="nav-item dropdown ms-lg-3">
                         <a class="nav-link dropdown-toggle profile-toggle" href="#" role="button"
-                            data-bs-toggle="dropdown">
+                            data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="profile-circle">
-                                <%= currentUser.name.charAt(0).toUpperCase() %>
+                                <%= currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U" %>
                             </span>
+
                             <span class="ms-1">
-                                <%= currentUser.name %>
+                                <%= currentUser.name || "User" %>
                             </span>
                         </a>
 
                         <ul class="dropdown-menu dropdown-menu-end profile-menu">
 
-                            <li class="dropdown-header">
-                                Signed in as<br>
-                                <strong>
-                                    <%= currentUser.email %>
-                                </strong>
+                            <li>
+                                <div class="dropdown-header">
+                                    Signed in as<br>
+                                    <strong>
+                                        <%= currentUser.email %>
+                                    </strong>
+                                </div>
                             </li>
 
                             <li>
@@ -100,7 +105,7 @@
                             </li>
 
                             <li>
-                                <a class="dropdown-item text-danger" href="/logout">
+                                <a class="dropdown-item logout-link" href="/logout">
                                     Logout
                                 </a>
                             </li>
